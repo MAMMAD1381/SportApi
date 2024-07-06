@@ -1,27 +1,29 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const dotenv = require('dotenv');
+const connectDB = require('./src/utils/connectDB');
+const errorHandler = require('./src/middlewares/errorHandler');
 
-// Load environment variables from .env file, where the MongoDB URI and JWT secret key can be stored
+// routes
+const authRoutes = require('./src/routes/authRoutes')
+
 dotenv.config();
 
-// Initialize Express
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
 app.use(bodyParser.json());
 
 // MongoDB connection
-mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then(() => console.log('MongoDB connected'))
-    .catch(err => console.error('MongoDB connection error:', err));
+connectDB()
 
+app.use('/auth', authRoutes)
 // Simple route to check if the server is running
 app.get('/', (req, res) => {
     res.send('Server is running');
 });
+
+app.use(errorHandler)
 
 // Start the server
 app.listen(PORT, () => {
