@@ -6,6 +6,7 @@ const errorHandler = require('./src/middlewares/errorHandler');
 
 // routes
 const authRoutes = require('./src/routes/authRoutes')
+const userRoutes = require('./src/routes/userRoutes')
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ app.use(bodyParser.json());
 connectDB()
 
 app.use('/auth', authRoutes)
+app.use('/user', userRoutes)
 // Simple route to check if the server is running
 app.get('/', (req, res) => {
     res.send('Server is running');
