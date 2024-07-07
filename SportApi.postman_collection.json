@@ -1,0 +1,1790 @@
+{
+	"info": {
+		"_postman_id": "1a9a1b24-7a4f-4017-bff1-53704229049c",
+		"name": "SportApi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "27079796"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "signup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"username\",\r\n    \"firstName\": \"firstname\",\r\n    \"lastName\": \"lastName\",\r\n    \"email\": \"email@email.com\",\r\n    \"phone\": \"09908906984\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/auth/signup"
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"username\",\r\n    \"firstName\": \"firstname\",\r\n    \"lastName\": \"lastName\",\r\n    \"email\": \"email@email.com\",\r\n    \"phone\": \"09908906984\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"username\",\r\n    \"password\": \"password\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/auth/logout"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "post",
+			"item": [
+				{
+					"name": "update post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/66893ac5db95e660a1a704cd/update"
+					},
+					"response": []
+				},
+				{
+					"name": "create post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/create"
+					},
+					"response": []
+				},
+				{
+					"name": "delete post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/66894b1d24841366eff77f42/delete"
+					},
+					"response": []
+				},
+				{
+					"name": "get all",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/all"
+					},
+					"response": []
+				},
+				{
+					"name": "get all posts of user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/username/all"
+					},
+					"response": []
+				},
+				{
+					"name": "get post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a"
+					},
+					"response": []
+				},
+				{
+					"name": "like post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/like"
+					},
+					"response": []
+				},
+				{
+					"name": "view post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"namesq\",\r\n    \"description\": \"name\",\r\n    \"category\": \"category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/view"
+					},
+					"response": []
+				},
+				{
+					"name": "accept post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/accept"
+					},
+					"response": []
+				},
+				{
+					"name": "reject post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/reject"
+					},
+					"response": []
+				},
+				{
+					"name": "block post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/block"
+					},
+					"response": []
+				},
+				{
+					"name": "unblock post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/668ab7c75405dde835237a1a/unblock"
+					},
+					"response": []
+				},
+				{
+					"name": "get pending posts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/post/pending"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "update user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"firstnames\",\r\n    \"lastName\": \"lastName\",\r\n    \"phone\": \"09908906984\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/user/update"
+					},
+					"response": []
+				},
+				{
+					"name": "user profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": "{{base_url}}/user/profile"
+					},
+					"response": []
+				},
+				{
+					"name": "block user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/user/668ab7a95405dde835237a13/block"
+					},
+					"response": []
+				},
+				{
+					"name": "unblock user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/user/668ab7a95405dde835237a13/unblock"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "category",
+			"item": [
+				{
+					"name": "create category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/category/create"
+					},
+					"response": []
+				},
+				{
+					"name": "get categories",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/category/all"
+					},
+					"response": []
+				},
+				{
+					"name": "delete category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"namesq\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/category/name"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "comment",
+			"item": [
+				{
+					"name": "create comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/create"
+					},
+					"response": []
+				},
+				{
+					"name": "delete comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/668abc33379b8cc4a874eeab/delete"
+					},
+					"response": []
+				},
+				{
+					"name": "get comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/668ac1555fa1a98831b7ca26"
+					},
+					"response": []
+				},
+				{
+					"name": "get post comments",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/668ab7c75405dde835237a1a/all"
+					},
+					"response": []
+				},
+				{
+					"name": "accept comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/668ac33221c8e34839f29c00/accept"
+					},
+					"response": []
+				},
+				{
+					"name": "reject comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/668ac1555fa1a98831b7ca26/reject"
+					},
+					"response": []
+				},
+				{
+					"name": "get pending comments",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check if the response has a JSON body",
+									"if (pm.response.json()) {",
+									"    // Extract the token from the response body (adjust according to your response structure)",
+									"    const token = pm.response.json().token;",
+									"",
+									"    // Check if the token is present",
+									"    if (token) {",
+									"        // Set the token in the environment variable",
+									"        pm.environment.set('TOKEN', token);",
+									"        console.log('Token has been set in the environment variable');",
+									"    } else {",
+									"        console.error('Token not found in the response');",
+									"    }",
+									"} else {",
+									"    console.error('Response is not JSON');",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"postId\": \"668ab7c75405dde835237a1a\",\r\n    \"body\": \"body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{base_url}}/comment/pending"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "localhost:5000"
+		}
+	]
+}
