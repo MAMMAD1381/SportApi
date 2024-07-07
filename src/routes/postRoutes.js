@@ -10,10 +10,14 @@ const getUserPosts = require('../controllers/post/getUserPosts')
 const getPost = require('../controllers/post/getPost')
 const likePost = require('../controllers/post/likePost')
 const viewPost = require('../controllers/post/viewPost')
+const acceptPost = require('../controllers/post/acceptPost');
+const rejectPost = require('../controllers/post/rejectPost');
+const getPendingPosts = require('../controllers/post/getPendingPosts');
 
 // middlewares
 const authenticate = require('../middlewares/authenticate')
 const validate = require('../middlewares/validate');
+const authorize = require('../middlewares/authorize');
 
 // schemas
 const createPostSchema = require('../schemas/post/createPostSchema');
@@ -24,9 +28,12 @@ router.put('/:postId/update', authenticate('Bearer'), validate(updatePostSchema)
 router.delete('/:postId/delete', authenticate('Bearer'), deletePost);
 router.get('/all', authenticate('Bearer'), getAllPosts)
 router.get('/:username/all', authenticate('Bearer'), getUserPosts)
+router.get('/pending', authenticate('Bearer'), authorize(['admin']), getPendingPosts)
 router.get('/:postId', authenticate('Bearer'), getPost)
 router.post('/:postId/like', authenticate('Bearer'), likePost)
 router.post('/:postId/view', authenticate('Bearer'), viewPost)
+router.post('/:postId/accept', authenticate('Bearer'), authorize(['admin']), acceptPost)
+router.post('/:postId/reject', authenticate('Bearer'), authorize(['admin']), rejectPost)
 
 
 module.exports = router;
