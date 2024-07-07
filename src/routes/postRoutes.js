@@ -13,6 +13,8 @@ const viewPost = require('../controllers/post/viewPost')
 const acceptPost = require('../controllers/post/acceptPost');
 const rejectPost = require('../controllers/post/rejectPost');
 const getPendingPosts = require('../controllers/post/getPendingPosts');
+const blockPost = require('../controllers/post/blockPost');
+const unBlockPost = require('../controllers/post/unBlockPost');
 
 // middlewares
 const authenticate = require('../middlewares/authenticate')
@@ -34,6 +36,8 @@ router.post('/:postId/like', authenticate('Bearer'), likePost)
 router.post('/:postId/view', authenticate('Bearer'), viewPost)
 router.post('/:postId/accept', authenticate('Bearer'), authorize(['admin']), acceptPost)
 router.post('/:postId/reject', authenticate('Bearer'), authorize(['admin']), rejectPost)
+router.post('/:postId/block', authenticate('Bearer'), authorize(['admin']), blockPost)
+router.post('/:postId/unblock', authenticate('Bearer'), authorize(['admin']), unBlockPost)
 
 
 module.exports = router;
