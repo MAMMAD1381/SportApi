@@ -3,6 +3,7 @@ const CustomError = require('../../utils/CustomError')
 
 // models
 const User = require('../../models/User');
+const { isBlocked } = require('../../utils/accessRights');
 
 const getUserProfile = async (req, res, next) => {
 
@@ -10,9 +11,9 @@ const getUserProfile = async (req, res, next) => {
     try {
         // Find the user by ID and update their information
         let user = await User.findById(userId);
-        if (!user) {
-            return next(new CustomError('User not found', 404));
-        }
+        if (!user) return next(new CustomError('User not found', 404));
+
+        if(isBlocked(user, user)) return next(new CustomError('user is blocked', 403))
 
         user = user.toObject()
         delete user.password
