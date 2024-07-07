@@ -24,14 +24,14 @@ const postSchema = new Schema(
       default: 'other',
       required: true,
     },
-    views: {
-      type: Number,
-      default: 0,
-    },
-    likes: {
-      type: Number,
-      default: 0,
-    },
+    views: [{
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+    }],
+    likes: [{
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+    }],
     comments: [
       {
         type: Schema.Types.ObjectId,

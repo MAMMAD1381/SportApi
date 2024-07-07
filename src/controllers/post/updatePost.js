@@ -26,7 +26,7 @@ const updatePost = async (req, res, next) => {
     newCategory.posts.push(postId)
     await newCategory.save()
 
-    post = await Post.findByIdAndUpdate(postId, {title, description, category}, { new: true, runValidators: true })
+    post = await Post.findByIdAndUpdate(postId, {title, description, category, isApproved: 'pending'}, { new: true, runValidators: true })
 
     res.status(200).json({ message: 'post updated successfully', post })
   } catch (error) {

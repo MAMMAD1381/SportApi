@@ -8,6 +8,8 @@ const deletePost = require('../controllers/post/deletePost')
 const getAllPosts = require('../controllers/post/getAllPosts')
 const getUserPosts = require('../controllers/post/getUserPosts')
 const getPost = require('../controllers/post/getPost')
+const likePost = require('../controllers/post/likePost')
+const viewPost = require('../controllers/post/viewPost')
 
 // middlewares
 const authenticate = require('../middlewares/authenticate')
@@ -23,6 +25,8 @@ router.delete('/:postId/delete', authenticate('Bearer'), deletePost);
 router.get('/all', authenticate('Bearer'), getAllPosts)
 router.get('/:username/all', authenticate('Bearer'), getUserPosts)
 router.get('/:postId', authenticate('Bearer'), getPost)
+router.post('/:postId/like', authenticate('Bearer'), likePost)
+router.post('/:postId/view', authenticate('Bearer'), viewPost)
 
 
 module.exports = router;

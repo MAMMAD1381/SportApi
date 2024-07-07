@@ -9,6 +9,7 @@ const authRoutes = require('./src/routes/authRoutes')
 const userRoutes = require('./src/routes/userRoutes')
 const categoryRoutes = require('./src/routes/categoryRoutes')
 const postRoutes = require('./src/routes/postRoutes')
+const commentRoutes = require('./src/routes/commentRoutes')
 
 dotenv.config();
 
@@ -24,6 +25,8 @@ app.use('/auth', authRoutes)
 app.use('/user', userRoutes)
 app.use('/category', categoryRoutes)
 app.use('/post', postRoutes)
+app.use('/comment', commentRoutes)
+
 // Simple route to check if the server is running
 app.get('/', (req, res) => {
     res.send('Server is running');
